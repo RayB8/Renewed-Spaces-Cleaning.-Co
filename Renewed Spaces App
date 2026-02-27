@@ -1,0 +1,57 @@
+import React, { useState } from "react"; import { Card, CardContent } from "@/components/ui/card"; import { Button } from "@/components/ui/button"; import { Input } from "@/components/ui/input"; import { Textarea } from "@/components/ui/textarea"; import { motion } from "framer-motion";
+
+export default function RenewedSpacesApp() { const [clients, setClients] = useState([]); const [form, setForm] = useState({ name: "", phone: "", address: "", service: "", date: "", status: "Potential", notes: "", });
+
+const handleChange = (e) => { setForm({ ...form, [e.target.name]: e.target.value }); };
+
+const addClient = () => { if (!form.name) return; setClients([...clients, form]); setForm({ name: "", phone: "", address: "", service: "", date: "", status: "Potential", notes: "", }); };
+
+return ( <div className="p-6 grid gap-6 max-w-4xl mx-auto"> <h1 className="text-3xl font-bold text-center">Renewed Spaces Co. Client Manager</h1>
+
+<Card className="shadow-xl rounded-2xl">
+    <CardContent className="grid gap-4 p-6">
+      <h2 className="text-xl font-semibold">Add Client</h2>
+      <Input name="name" placeholder="Client Name" value={form.name} onChange={handleChange} />
+      <Input name="phone" placeholder="Phone Number" value={form.phone} onChange={handleChange} />
+      <Input name="address" placeholder="Address" value={form.address} onChange={handleChange} />
+      <Input name="service" placeholder="Service Type (Deep Clean, Organizing, etc.)" value={form.service} onChange={handleChange} />
+      <Input type="date" name="date" value={form.date} onChange={handleChange} />
+      <select
+        name="status"
+        value={form.status}
+        onChange={handleChange}
+        className="border rounded-lg p-2"
+      >
+        <option>Potential</option>
+        <option>Scheduled</option>
+        <option>Completed</option>
+      </select>
+      <Textarea name="notes" placeholder="Notes" value={form.notes} onChange={handleChange} />
+      <Button onClick={addClient}>Save Client</Button>
+    </CardContent>
+  </Card>
+
+  <div className="grid gap-4">
+    {clients.map((client, index) => (
+      <motion.div
+        key={index}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+      >
+        <Card className="rounded-2xl shadow-md">
+          <CardContent className="p-4">
+            <h3 className="text-lg font-bold">{client.name}</h3>
+            <p>Status: {client.status}</p>
+            <p>Service: {client.service}</p>
+            <p>Date: {client.date}</p>
+            <p>Phone: {client.phone}</p>
+            <p>Address: {client.address}</p>
+            <p className="text-sm mt-2">Notes: {client.notes}</p>
+          </CardContent>
+        </Card>
+      </motion.div>
+    ))}
+  </div>
+</div>
+
+); }
